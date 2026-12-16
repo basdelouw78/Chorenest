@@ -2,8 +2,9 @@
 from __future__ import annotations
 from datetime import date, timedelta
 
-from .const import DAY_INDEX, DAYS, MONTH_WEEK_KEYS, WEEK_MODE_AUTO, WEEK_MODE_EVEN, WEEK_MODE_ODD, WEEK_MODE_FIXED
+from .const import DAY_INDEX, DAYS, MONTH_WEEK_KEYS, WEEK_MODE_AUTO, WEEK_MODE_EVEN, WEEK_MODE_ODD, WEEK_MODE_FIXED, WEEK_MODE_ALL
 from .presence import child_available_on, presence_cycle_index
+from .pickup import due_by_collection
 
 
 def _iso_week(d: date) -> int:
@@ -32,6 +33,14 @@ def _fewest_tasks_child(candidates: list[str], already_assigned: dict[str, int])
 
 # ── Rotation tasks ──────────────────────────────────────────────────────────
 
+def _must_children(children, presence_map, available, d: date) -> list[str]:
+    """Children that must get a rotation task on this weekday (when they are
+    there). Configured per child as presence key "must_days" (0=monday)."""
+    wd = d.weekday()
+    return [c for c in children
+            if c in available and wd in set(presence_map.get(c, {}).get("must_days", []) or [])]
+
+
 def rotation_assignments(task_cfg, children, presence_map, d: date, assigned_count=None) -> list[dict]:
     if assigned_count is None:
         assigned_count = {c: 0 for c in children}
@@ -39,20 +48,50 @@ def rotation_assignments(task_cfg, children, presence_map, d: date, assigned_cou
     epoch = date(2024, 1, 1)
     day_idx = (d - epoch).days
     available = _available_children(children, presence_map, d)
-    result = []
+    picks: dict[int, str] = {}
+    taken: set[str] = set()
 
+    # 1. Tasks with a fixed child (unchanged behaviour).
     for i, task in enumerate(task_cfg):
         fixed = task.get("fixed_child")
         if fixed and fixed in available:
-            child = fixed
-        elif not available:
-            continue
-        else:
-            order = [c for c in (task.get("children_order") or children) if c in available]
-            if not order:
-                continue
-            child = order[(day_idx + i) % len(order)]
+            picks[i] = fixed
+            taken.add(fixed)
 
+    # 2. "Must" children (vaste taakdagen): each gets one of the remaining
+    #    tasks first. Which task alternates per day so it stays varied.
+    must_placed: set[str] = set()
+    for k, c in enumerate(_must_children(children, presence_map, available, d)):
+        if c in taken:
+            continue
+        free = [i for i, t in enumerate(task_cfg)
+                if i not in picks and c in (t.get("children_order") or children)]
+        if not free:
+            continue
+        i = free[(day_idx + k) % len(free)]
+        picks[i] = c
+        taken.add(c)
+        must_placed.add(c)
+
+    # 3. Remaining tasks: normal rotation over the children not already
+    #    placed in step 2. On days without a "must" child nothing is left
+    #    out, so those days are planned exactly as before.
+    for i, task in enumerate(task_cfg):
+        if i in picks or not available:
+            continue
+        order = [c for c in (task.get("children_order") or children) if c in available]
+        rest = [c for c in order if c not in must_placed] or order
+        if not rest:
+            continue
+        child = rest[(day_idx + i) % len(rest)]
+        picks[i] = child
+        taken.add(child)
+
+    result = []
+    for i, task in enumerate(task_cfg):
+        if i not in picks:
+            continue
+        child = picks[i]
         assigned_count[child] = assigned_count.get(child, 0) + 1
         result.append({"task": task["name"], "child": child, "type": "rotation"})
     return result
@@ -60,7 +99,7 @@ def rotation_assignments(task_cfg, children, presence_map, d: date, assigned_cou
 
 # ── Weekly tasks ─────────────────────────────────────────────────────────────
 
-def week_assignments(task_cfg, children, presence_map, d: date, assigned_count=None) -> list[dict]:
+def week_assignments(task_cfg, children, presence_map, d: date, assigned_count=None, collections=None) -> list[dict]:
     if assigned_count is None:
         assigned_count = {c: 0 for c in children}
 
@@ -70,11 +109,26 @@ def week_assignments(task_cfg, children, presence_map, d: date, assigned_count=N
     result = []
 
     for task in task_cfg:
-        if DAY_INDEX.get(task.get("day", "monday"), 0) != today_wd:
+        due = due_by_collection(task, d, collections)
+        if due is None:
+            due = DAY_INDEX.get(task.get("day", "monday"), 0) == today_wd
+        if not due:
             continue
 
         mode = task.get("mode", WEEK_MODE_AUTO)
         order = task.get("children_order") or children
+
+        if mode == WEEK_MODE_ALL:
+            # Everyone who is home and available does it himself; a child who
+            # isn't there simply skips it (no hand-over to a sibling).
+            for c in order:
+                if c in available:
+                    assigned_count[c] = assigned_count.get(c, 0) + 1
+                    item = {"task": task["name"], "child": c, "type": "week", "day": DAYS[today_wd], "everyone": True}
+                    if task.get("collection_sensor"):
+                        item["collection"] = True
+                    result.append(item)
+            continue
 
         if mode == WEEK_MODE_FIXED:
             candidate = task.get("fixed_child", "")
@@ -106,7 +160,10 @@ def week_assignments(task_cfg, children, presence_map, d: date, assigned_count=N
 
         if candidate in children:
             assigned_count[candidate] = assigned_count.get(candidate, 0) + 1
-            result.append({"task": task["name"], "child": candidate, "type": "week", "day": task.get("day", "")})
+            item = {"task": task["name"], "child": candidate, "type": "week", "day": DAYS[today_wd]}
+            if task.get("collection_sensor"):
+                item["collection"] = True
+            result.append(item)
     return result
 
 

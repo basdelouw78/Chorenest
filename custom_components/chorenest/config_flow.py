@@ -27,7 +27,7 @@ from .const import (
     CHILD_COLOR_OPTIONS, DEFAULT_COLOR_ORDER, DAYS, MONTH_WEEK_KEYS,
     PRESENCE_ALWAYS, PRESENCE_ALT_WEEKS, PRESENCE_FIXED_DAYS,
     PRESENCE_WEEKS_MONTH, PRESENCE_COMBO,
-    WEEK_MODE_AUTO, WEEK_MODE_EVEN, WEEK_MODE_ODD, WEEK_MODE_FIXED,
+    WEEK_MODE_AUTO, WEEK_MODE_EVEN, WEEK_MODE_ODD, WEEK_MODE_FIXED, WEEK_MODE_ALL,
 )
 
 LANG_CHOICES = {
@@ -65,6 +65,7 @@ T = {
         "week_modes": {
             WEEK_MODE_AUTO: "🔄 Automatisch roteren", WEEK_MODE_EVEN: "Even weken",
             WEEK_MODE_ODD: "Oneven weken", WEEK_MODE_FIXED: "Altijd hetzelfde kind",
+            WEEK_MODE_ALL: "👨‍👩‍👧‍👦 Iedereen (elk kind doet hem zelf)",
         },
         "days": dict(zip(DAYS, ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"])),
         "month_weeks": dict(zip(MONTH_WEEK_KEYS, ["1e week", "2e week", "3e week", "4e week", "Laatste week"])),
@@ -86,8 +87,10 @@ T = {
         ),
         "is_are_1": "is", "is_are_n": "zijn",
         "blocked_help": "Vink dagen aan waarop dit kind WEL thuis is maar GEEN tijd heeft voor taken (die dag gaat automatisch naar een ander kind).",
+        "must_help": "Vaste taakdagen: vink dagen aan waarop dit kind ALTIJD een dagelijkse taak krijgt als het thuis is. De andere kinderen rouleren dan over de overige taken.",
         "rotation_help": "Taken die elke dag terugkomen en automatisch rouleren tussen de kinderen.",
-        "week_help": "Een taak die één keer per week terugkomt op een vaste dag.",
+        "week_help": "Een taak die één keer per week terugkomt op een vaste dag. Koppel hem eventueel aan een ophaalsensor (bv. Afvalinfo): dan staat de taak op de dag voor of van de ophaling in plaats van op de vaste dag.",
+        "pickup_offsets": {"-1": "De dag ervoor", "0": "Op de ophaaldag zelf"},
         "month_help": "Een taak die één keer per maand terugkomt.",
         "remove_label": "🗑️ Deze verwijderen",
         "no_items": "Nog niets toegevoegd.",
@@ -115,6 +118,7 @@ T = {
         "week_modes": {
             WEEK_MODE_AUTO: "🔄 Auto rotate", WEEK_MODE_EVEN: "Even weeks",
             WEEK_MODE_ODD: "Odd weeks", WEEK_MODE_FIXED: "Always the same child",
+            WEEK_MODE_ALL: "👨‍👩‍👧‍👦 Everyone (each child does it himself)",
         },
         "days": dict(zip(DAYS, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])),
         "month_weeks": dict(zip(MONTH_WEEK_KEYS, ["1st week", "2nd week", "3rd week", "4th week", "Last week"])),
@@ -135,8 +139,10 @@ T = {
         ),
         "is_are_1": "has", "is_are_n": "have",
         "blocked_help": "Check days when this child IS home but has NO time for tasks (those tasks automatically go to another child).",
+        "must_help": "Fixed task days: check days on which this child ALWAYS gets a daily task when home. The other children rotate over the remaining tasks.",
         "rotation_help": "Tasks that recur every day and rotate automatically between the children.",
-        "week_help": "A task that recurs once a week on a fixed day.",
+        "week_help": "A task that recurs once a week on a fixed day. Optionally link it to a collection sensor (e.g. Afvalinfo): the task then lands on the day before or of the collection instead of the fixed day.",
+        "pickup_offsets": {"-1": "The day before", "0": "On the collection day"},
         "month_help": "A task that recurs once a month.",
         "remove_label": "🗑️ Remove this",
         "no_items": "Nothing added yet.",
@@ -164,6 +170,7 @@ T = {
         "week_modes": {
             WEEK_MODE_AUTO: "🔄 Automatisch rotieren", WEEK_MODE_EVEN: "Gerade Wochen",
             WEEK_MODE_ODD: "Ungerade Wochen", WEEK_MODE_FIXED: "Immer dasselbe Kind",
+            WEEK_MODE_ALL: "👨‍👩‍👧‍👦 Alle (jedes Kind selbst)",
         },
         "days": dict(zip(DAYS, ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"])),
         "month_weeks": dict(zip(MONTH_WEEK_KEYS, ["1. Woche", "2. Woche", "3. Woche", "4. Woche", "Letzte Woche"])),
@@ -184,8 +191,10 @@ T = {
         ),
         "is_are_1": "", "is_are_n": "n",
         "blocked_help": "Tage abhaken, an denen dieses Kind zuhause ist, aber KEINE Zeit für Aufgaben hat (diese gehen automatisch an ein anderes Kind).",
+        "must_help": "Feste Aufgabentage: Tage abhaken, an denen dieses Kind IMMER eine tägliche Aufgabe bekommt, wenn es zuhause ist. Die anderen Kinder rotieren über die übrigen Aufgaben.",
         "rotation_help": "Aufgaben, die jeden Tag anfallen und automatisch zwischen den Kindern rotieren.",
-        "week_help": "Eine Aufgabe, die einmal pro Woche an einem festen Tag anfällt.",
+        "week_help": "Eine Aufgabe, die einmal pro Woche an einem festen Tag anfällt. Optional mit einem Abholsensor (z. B. Afvalinfo) verknüpfen: dann liegt die Aufgabe am Tag vor oder am Tag der Abholung statt am festen Tag.",
+        "pickup_offsets": {"-1": "Am Tag davor", "0": "Am Abholtag"},
         "month_help": "Eine Aufgabe, die einmal im Monat anfällt.",
         "remove_label": "🗑️ Entfernen",
         "no_items": "Noch nichts hinzugefügt.",
@@ -268,6 +277,13 @@ def build_child_details_schema(mode, cur_presence, lang):
     for i, day in enumerate(DAYS):
         fields[vol.Optional(f"blocked_{day}", default=(i in cur_blocked))] = bool
 
+    # Lokale wijziging 2026-12-16: vaste taakdagen (must_days)
+    help_parts.append("")
+    help_parts.append(t.get("must_help", ""))
+    cur_must = set(cur_presence.get("must_days", []) or [])
+    for i, day in enumerate(DAYS):
+        fields[vol.Optional(f"must_{day}", default=(i in cur_must))] = bool
+
     return vol.Schema(fields), "\n".join(help_parts)
 
 
@@ -275,6 +291,7 @@ def parse_child_details(ui, mode) -> dict:
     days_present = [i for i, day in enumerate(DAYS) if ui.get(f"day_{day}", False)]
     weeks_present = [key for key in MONTH_WEEK_KEYS if ui.get(f"week_{key}", False)]
     blocked_days = [i for i, day in enumerate(DAYS) if ui.get(f"blocked_{day}", False)]
+    must_days = [i for i, day in enumerate(DAYS) if ui.get(f"must_{day}", False)]
     return {
         "mode": mode,
         "start_date": ui.get("start_date", "2025-01-06"),
@@ -282,6 +299,7 @@ def parse_child_details(ui, mode) -> dict:
         "days_present": days_present,
         "weeks_present": weeks_present,
         "blocked_days": blocked_days,
+        "must_days": must_days,
         "override_present": None,
     }
 
@@ -328,6 +346,9 @@ def build_task_week_schema(children, cur, lang):
         vol.Optional("fixed_child", default=cur.get("fixed_child") or ""): _select(ch_choices),
         vol.Optional("even_child", default=cur.get("even_child") or ""): _select(ch_choices),
         vol.Optional("odd_child", default=cur.get("odd_child") or ""): _select(ch_choices),
+        vol.Optional("collection_sensor", description={"suggested_value": cur.get("collection_sensor")}):
+            selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor")),
+        vol.Optional("collection_offset", default=str(cur.get("collection_offset", -1))): _select(t["pickup_offsets"]),
     })
 
 
@@ -341,6 +362,8 @@ def parse_task_week(ui, children):
         "even_child": ui.get("even_child") or (children[0] if children else ""),
         "odd_child": ui.get("odd_child") or (children[-1] if children else ""),
         "children_order": participants,
+        **({"collection_sensor": ui["collection_sensor"],
+            "collection_offset": int(ui.get("collection_offset", -1))} if ui.get("collection_sensor") else {}),
     }
 
 

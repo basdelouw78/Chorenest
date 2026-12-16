@@ -4,7 +4,9 @@
       "user": {
         "title": "ChoreNest",
         "description": "Choose your language to continue.",
-        "data": { "language": "Language" }
+        "data": {
+          "language": "Language"
+        }
       },
       "children": {
         "title": "Children",
@@ -17,7 +19,10 @@
       "child_pattern": {
         "title": "{child} ({n} of {total})",
         "description": "Pick a colour and a presence pattern for {child}.",
-        "data": { "color": "Colour", "pattern": "Presence pattern" }
+        "data": {
+          "color": "Colour",
+          "pattern": "Presence pattern"
+        }
       },
       "child_details": {
         "title": "{child} ({n} of {total}) — details",
@@ -25,14 +30,32 @@
         "data": {
           "start_date": "Start date (YYYY-MM-DD)",
           "start_present": "Present in the start week",
-          "day_monday": "Monday", "day_tuesday": "Tuesday", "day_wednesday": "Wednesday",
-          "day_thursday": "Thursday", "day_friday": "Friday", "day_saturday": "Saturday", "day_sunday": "Sunday",
-          "week_1": "1st week of the month", "week_2": "2nd week", "week_3": "3rd week",
-          "week_4": "4th week", "week_last": "Last week of the month",
-          "blocked_monday": "Monday — no time for tasks", "blocked_tuesday": "Tuesday — no time",
-          "blocked_wednesday": "Wednesday — no time", "blocked_thursday": "Thursday — no time",
-          "blocked_friday": "Friday — no time", "blocked_saturday": "Saturday — no time",
-          "blocked_sunday": "Sunday — no time"
+          "day_monday": "Monday",
+          "day_tuesday": "Tuesday",
+          "day_wednesday": "Wednesday",
+          "day_thursday": "Thursday",
+          "day_friday": "Friday",
+          "day_saturday": "Saturday",
+          "day_sunday": "Sunday",
+          "week_1": "1st week of the month",
+          "week_2": "2nd week",
+          "week_3": "3rd week",
+          "week_4": "4th week",
+          "week_last": "Last week of the month",
+          "blocked_monday": "Monday — no time for tasks",
+          "blocked_tuesday": "Tuesday — no time",
+          "blocked_wednesday": "Wednesday — no time",
+          "blocked_thursday": "Thursday — no time",
+          "blocked_friday": "Friday — no time",
+          "blocked_saturday": "Saturday — no time",
+          "blocked_sunday": "Sunday — no time",
+          "must_monday": "Monday — always a task",
+          "must_tuesday": "Tuesday — always a task",
+          "must_wednesday": "Wednesday — always a task",
+          "must_thursday": "Thursday — always a task",
+          "must_friday": "Friday — always a task",
+          "must_saturday": "Saturday — always a task",
+          "must_sunday": "Sunday — always a task"
         }
       },
       "finish": {
@@ -44,7 +67,9 @@
       "min_one_child": "Enter at least one name.",
       "max_children": "Maximum 8 children."
     },
-    "abort": { "already_configured": "ChoreNest is already configured." }
+    "abort": {
+      "already_configured": "ChoreNest is already configured."
+    }
   },
   "options": {
     "step": {
@@ -60,7 +85,9 @@
       },
       "language": {
         "title": "Language",
-        "data": { "language": "Language" }
+        "data": {
+          "language": "Language"
+        }
       },
       "children": {
         "title": "Children",
@@ -72,16 +99,23 @@
       },
       "child_add": {
         "title": "Add a child",
-        "data": { "name": "Name" }
+        "data": {
+          "name": "Name"
+        }
       },
       "child_edit": {
         "title": "Which child?",
-        "data": { "child": "Child" }
+        "data": {
+          "child": "Child"
+        }
       },
       "child_pattern": {
         "title": "{child}",
         "description": "Pick a colour and a presence pattern for {child}.",
-        "data": { "color": "Colour", "pattern": "Presence pattern" }
+        "data": {
+          "color": "Colour",
+          "pattern": "Presence pattern"
+        }
       },
       "child_details": {
         "title": "{child} — details",
@@ -89,15 +123,33 @@
         "data": {
           "start_date": "Start date (YYYY-MM-DD)",
           "start_present": "Present in the start week",
-          "day_monday": "Monday", "day_tuesday": "Tuesday", "day_wednesday": "Wednesday",
-          "day_thursday": "Thursday", "day_friday": "Friday", "day_saturday": "Saturday", "day_sunday": "Sunday",
-          "week_1": "1st week of the month", "week_2": "2nd week", "week_3": "3rd week",
-          "week_4": "4th week", "week_last": "Last week of the month",
-          "blocked_monday": "Monday — no time for tasks", "blocked_tuesday": "Tuesday — no time",
-          "blocked_wednesday": "Wednesday — no time", "blocked_thursday": "Thursday — no time",
-          "blocked_friday": "Friday — no time", "blocked_saturday": "Saturday — no time",
+          "day_monday": "Monday",
+          "day_tuesday": "Tuesday",
+          "day_wednesday": "Wednesday",
+          "day_thursday": "Thursday",
+          "day_friday": "Friday",
+          "day_saturday": "Saturday",
+          "day_sunday": "Sunday",
+          "week_1": "1st week of the month",
+          "week_2": "2nd week",
+          "week_3": "3rd week",
+          "week_4": "4th week",
+          "week_last": "Last week of the month",
+          "blocked_monday": "Monday — no time for tasks",
+          "blocked_tuesday": "Tuesday — no time",
+          "blocked_wednesday": "Wednesday — no time",
+          "blocked_thursday": "Thursday — no time",
+          "blocked_friday": "Friday — no time",
+          "blocked_saturday": "Saturday — no time",
           "blocked_sunday": "Sunday — no time",
-          "remove_child": "🗑️ Remove this child"
+          "remove_child": "🗑️ Remove this child",
+          "must_monday": "Monday — always a task",
+          "must_tuesday": "Tuesday — always a task",
+          "must_wednesday": "Wednesday — always a task",
+          "must_thursday": "Thursday — always a task",
+          "must_friday": "Friday — always a task",
+          "must_saturday": "Saturday — always a task",
+          "must_sunday": "Sunday — always a task"
         }
       },
       "tasks_rotation": {
@@ -110,7 +162,9 @@
       },
       "task_rotation_pick": {
         "title": "Which task?",
-        "data": { "task": "Task" }
+        "data": {
+          "task": "Task"
+        }
       },
       "task_rotation_form": {
         "title": "Rotating task",
@@ -132,7 +186,9 @@
       },
       "task_week_pick": {
         "title": "Which task?",
-        "data": { "task": "Task" }
+        "data": {
+          "task": "Task"
+        }
       },
       "task_week_form": {
         "title": "Weekly task",
@@ -141,10 +197,12 @@
           "name": "Task name",
           "day": "Day",
           "mode": "Distribution",
-          "participants": "Children eligible (used for automatic rotation)",
+          "participants": "Children eligible (used for automatic rotation and for everyone)",
           "fixed_child": "Fixed child (used when distribution = always the same child)",
           "even_child": "Even-week child (used for even/odd distribution)",
           "odd_child": "Odd-week child (used for even/odd distribution)",
+          "collection_sensor": "Collection sensor (optional, e.g. Afvalinfo)",
+          "collection_offset": "When (with collection sensor)",
           "remove": "🗑️ Remove this task"
         }
       },
@@ -158,7 +216,9 @@
       },
       "task_month_pick": {
         "title": "Which task?",
-        "data": { "task": "Task" }
+        "data": {
+          "task": "Task"
+        }
       },
       "task_month_form": {
         "title": "Monthly task",
