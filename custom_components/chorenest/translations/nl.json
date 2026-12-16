@@ -4,7 +4,9 @@
       "user": {
         "title": "ChoreNest",
         "description": "Kies de taal om verder te gaan.",
-        "data": { "language": "Taal" }
+        "data": {
+          "language": "Taal"
+        }
       },
       "children": {
         "title": "Kinderen",
@@ -17,7 +19,10 @@
       "child_pattern": {
         "title": "{child} ({n} van {total})",
         "description": "Kies een kleur en een aanwezigheidspatroon voor {child}.",
-        "data": { "color": "Kleur", "pattern": "Aanwezigheidspatroon" }
+        "data": {
+          "color": "Kleur",
+          "pattern": "Aanwezigheidspatroon"
+        }
       },
       "child_details": {
         "title": "{child} ({n} van {total}) — details",
@@ -25,14 +30,32 @@
         "data": {
           "start_date": "Startdatum (JJJJ-MM-DD)",
           "start_present": "Aanwezig in de startweek",
-          "day_monday": "Maandag", "day_tuesday": "Dinsdag", "day_wednesday": "Woensdag",
-          "day_thursday": "Donderdag", "day_friday": "Vrijdag", "day_saturday": "Zaterdag", "day_sunday": "Zondag",
-          "week_1": "1e week van de maand", "week_2": "2e week", "week_3": "3e week",
-          "week_4": "4e week", "week_last": "Laatste week van de maand",
-          "blocked_monday": "Maandag — geen tijd voor taken", "blocked_tuesday": "Dinsdag — geen tijd",
-          "blocked_wednesday": "Woensdag — geen tijd", "blocked_thursday": "Donderdag — geen tijd",
-          "blocked_friday": "Vrijdag — geen tijd", "blocked_saturday": "Zaterdag — geen tijd",
-          "blocked_sunday": "Zondag — geen tijd"
+          "day_monday": "Maandag",
+          "day_tuesday": "Dinsdag",
+          "day_wednesday": "Woensdag",
+          "day_thursday": "Donderdag",
+          "day_friday": "Vrijdag",
+          "day_saturday": "Zaterdag",
+          "day_sunday": "Zondag",
+          "week_1": "1e week van de maand",
+          "week_2": "2e week",
+          "week_3": "3e week",
+          "week_4": "4e week",
+          "week_last": "Laatste week van de maand",
+          "blocked_monday": "Maandag — geen tijd voor taken",
+          "blocked_tuesday": "Dinsdag — geen tijd",
+          "blocked_wednesday": "Woensdag — geen tijd",
+          "blocked_thursday": "Donderdag — geen tijd",
+          "blocked_friday": "Vrijdag — geen tijd",
+          "blocked_saturday": "Zaterdag — geen tijd",
+          "blocked_sunday": "Zondag — geen tijd",
+          "must_monday": "Maandag — altijd een taak",
+          "must_tuesday": "Dinsdag — altijd een taak",
+          "must_wednesday": "Woensdag — altijd een taak",
+          "must_thursday": "Donderdag — altijd een taak",
+          "must_friday": "Vrijdag — altijd een taak",
+          "must_saturday": "Zaterdag — altijd een taak",
+          "must_sunday": "Zondag — altijd een taak"
         }
       },
       "finish": {
@@ -44,7 +67,9 @@
       "min_one_child": "Voer minimaal één naam in.",
       "max_children": "Maximaal 8 kinderen."
     },
-    "abort": { "already_configured": "ChoreNest is al geconfigureerd." }
+    "abort": {
+      "already_configured": "ChoreNest is al geconfigureerd."
+    }
   },
   "options": {
     "step": {
@@ -60,7 +85,9 @@
       },
       "language": {
         "title": "Taal",
-        "data": { "language": "Taal" }
+        "data": {
+          "language": "Taal"
+        }
       },
       "children": {
         "title": "Kinderen",
@@ -72,16 +99,23 @@
       },
       "child_add": {
         "title": "Kind toevoegen",
-        "data": { "name": "Naam" }
+        "data": {
+          "name": "Naam"
+        }
       },
       "child_edit": {
         "title": "Welk kind?",
-        "data": { "child": "Kind" }
+        "data": {
+          "child": "Kind"
+        }
       },
       "child_pattern": {
         "title": "{child}",
         "description": "Kies een kleur en een aanwezigheidspatroon voor {child}.",
-        "data": { "color": "Kleur", "pattern": "Aanwezigheidspatroon" }
+        "data": {
+          "color": "Kleur",
+          "pattern": "Aanwezigheidspatroon"
+        }
       },
       "child_details": {
         "title": "{child} — details",
@@ -89,15 +123,33 @@
         "data": {
           "start_date": "Startdatum (JJJJ-MM-DD)",
           "start_present": "Aanwezig in de startweek",
-          "day_monday": "Maandag", "day_tuesday": "Dinsdag", "day_wednesday": "Woensdag",
-          "day_thursday": "Donderdag", "day_friday": "Vrijdag", "day_saturday": "Zaterdag", "day_sunday": "Zondag",
-          "week_1": "1e week van de maand", "week_2": "2e week", "week_3": "3e week",
-          "week_4": "4e week", "week_last": "Laatste week van de maand",
-          "blocked_monday": "Maandag — geen tijd voor taken", "blocked_tuesday": "Dinsdag — geen tijd",
-          "blocked_wednesday": "Woensdag — geen tijd", "blocked_thursday": "Donderdag — geen tijd",
-          "blocked_friday": "Vrijdag — geen tijd", "blocked_saturday": "Zaterdag — geen tijd",
+          "day_monday": "Maandag",
+          "day_tuesday": "Dinsdag",
+          "day_wednesday": "Woensdag",
+          "day_thursday": "Donderdag",
+          "day_friday": "Vrijdag",
+          "day_saturday": "Zaterdag",
+          "day_sunday": "Zondag",
+          "week_1": "1e week van de maand",
+          "week_2": "2e week",
+          "week_3": "3e week",
+          "week_4": "4e week",
+          "week_last": "Laatste week van de maand",
+          "blocked_monday": "Maandag — geen tijd voor taken",
+          "blocked_tuesday": "Dinsdag — geen tijd",
+          "blocked_wednesday": "Woensdag — geen tijd",
+          "blocked_thursday": "Donderdag — geen tijd",
+          "blocked_friday": "Vrijdag — geen tijd",
+          "blocked_saturday": "Zaterdag — geen tijd",
           "blocked_sunday": "Zondag — geen tijd",
-          "remove_child": "🗑️ Dit kind verwijderen"
+          "remove_child": "🗑️ Dit kind verwijderen",
+          "must_monday": "Maandag — altijd een taak",
+          "must_tuesday": "Dinsdag — altijd een taak",
+          "must_wednesday": "Woensdag — altijd een taak",
+          "must_thursday": "Donderdag — altijd een taak",
+          "must_friday": "Vrijdag — altijd een taak",
+          "must_saturday": "Zaterdag — altijd een taak",
+          "must_sunday": "Zondag — altijd een taak"
         }
       },
       "tasks_rotation": {
@@ -110,7 +162,9 @@
       },
       "task_rotation_pick": {
         "title": "Welke taak?",
-        "data": { "task": "Taak" }
+        "data": {
+          "task": "Taak"
+        }
       },
       "task_rotation_form": {
         "title": "Rotatietaak",
@@ -132,7 +186,9 @@
       },
       "task_week_pick": {
         "title": "Welke taak?",
-        "data": { "task": "Taak" }
+        "data": {
+          "task": "Taak"
+        }
       },
       "task_week_form": {
         "title": "Wekelijkse taak",
@@ -141,10 +197,12 @@
           "name": "Naam van de taak",
           "day": "Dag",
           "mode": "Verdeling",
-          "participants": "Kinderen die in aanmerking komen (bij automatisch roteren)",
+          "participants": "Kinderen die in aanmerking komen (bij automatisch roteren en bij iedereen)",
           "fixed_child": "Vast kind (bij verdeling = altijd hetzelfde kind)",
           "even_child": "Kind in even weken (bij even/oneven verdeling)",
           "odd_child": "Kind in oneven weken (bij even/oneven verdeling)",
+          "collection_sensor": "Ophaalsensor (optioneel, bv. Afvalinfo)",
+          "collection_offset": "Wanneer (bij ophaalsensor)",
           "remove": "🗑️ Deze taak verwijderen"
         }
       },
@@ -158,7 +216,9 @@
       },
       "task_month_pick": {
         "title": "Welke taak?",
-        "data": { "task": "Taak" }
+        "data": {
+          "task": "Taak"
+        }
       },
       "task_month_form": {
         "title": "Maandtaak",
